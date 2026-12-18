@@ -1,0 +1,36 @@
+# A reference for spots with several VMs. Copy it, and keep what you need.
+apiVersion: wheels/draft
+kind: Spot
+
+# The name of the repository, without "spot-".
+metadata: {name: multi-vm}
+
+spec:
+  # One line, shown by `wheels spot search`. The description and the tags are optional.
+  title: Three Linux VMs on one network
+  description: |
+    A main VM and two smaller nodes, all with Ubuntu 26.04. They reach each other and the
+    internet, and nothing else. Use it to try things between machines, or as a starting
+    point for a spot of your own.
+  tags: [linux, reference]
+
+  recipes:
+    # The provider: VMs on your KVM server.
+    kvm:
+      vms:
+        # The first VM is the main one: `wheels spot shell` opens it. It gets the address
+        # that ends in 10, the next one 11, and so on.
+        - name: main
+          vm: ubuntu-26.04@v0.0.1   # an image and its version, from one of your hubs
+          cpu: 2                    # optional, as memory and disk are
+          memory: 2Gi
+          disk: 20Gi                # how far it may grow; it takes only what's used
+
+        # The others are opened by name: `wheels spot shell <session> --vm node1`.
+        - name: node1
+          vm: ubuntu-26.04@v0.0.1
+          cpu: 1
+          memory: 1Gi
+
+        # The short form, with the image's own disk size.
+        - {name: node2, vm: ubuntu-26.04@v0.0.1, cpu: 1, memory: 1Gi}
