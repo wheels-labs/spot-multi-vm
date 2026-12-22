@@ -21,16 +21,16 @@ spec:
         # The first VM is the main one: `wheels spot shell` opens it. It gets the address
         # that ends in 10, the next one 11, and so on.
         - name: main
-          vm: ubuntu-26.04@v0.0.1   # an image and its version, from one of your hubs
+          vm: wheels-labs/ubuntu-26.04:v0.1.2   # an image and its version, from one of your hubs
           cpu: 2                    # optional, as memory and disk are
           memory: 2Gi
           disk: 20Gi                # how far it may grow; it takes only what's used
 
         # The others are opened by name: `wheels spot shell <session> --vm node1`.
         - name: node1
-          vm: ubuntu-26.04@v0.0.1
+          vm: wheels-labs/ubuntu-26.04:v0.1.2
           cpu: 1
           memory: 1Gi
 
         # The short form, with the image's own disk size.
-        - {name: node2, vm: ubuntu-26.04@v0.0.1, cpu: 1, memory: 1Gi}
+        - {name: node2, vm: wheels-labs/ubuntu-26.04:v0.1.2, cpu: 1, memory: 1Gi}
