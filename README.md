@@ -5,17 +5,17 @@ Three Linux VMs on one network, and a reference for spots with several VMs: ever
 
 | VM | CPUs | Memory | Address ends in |
 |---|---|---|---|
-| `main` | 2 | 2 GiB | `.10` |
-| `node1` | 1 | 1 GiB | `.11` |
-| `node2` | 1 | 1 GiB | `.12` |
+| `node1` | 2 | 2 GiB | `.10` |
+| `node2` | 1 | 1 GiB | `.11` |
+| `node3` | 1 | 1 GiB | `.12` |
 
 They reach each other and the internet, and nothing else at home.
 
 ```bash
 wheels spot start multi-vm                     # a session called multi-vm-00
 wheels spot status multi-vm-00                 # the addresses of the VMs
-wheels spot shell multi-vm-00                  # into main; sudo works
-wheels spot shell multi-vm-00 --vm node1       # into another one
+wheels spot shell multi-vm-00                  # into node1; sudo works
+wheels spot shell multi-vm-00 --vm node2       # into another one
 wheels spot pause multi-vm-00                  # frees the memory; start brings it back
 wheels spot destroy multi-vm-00
 ```
